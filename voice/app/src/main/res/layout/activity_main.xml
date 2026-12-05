@@ -129,6 +129,14 @@
                     android:text="حفظ" />
             </LinearLayout>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="📱 الحصول على المفتاح بالهاتف (QR)"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/phoneHint"
                 android:layout_width="match_parent"
@@ -169,6 +177,23 @@
                 android:layout_height="wrap_content"
                 android:text="السماح بمقاطعة المساعد أثناء كلامه"
                 android:textColor="@color/text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="🗣 لهجة المساعد"
+                android:textColor="@color/text"
+                android:textStyle="bold" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/dialects"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:selectionRequired="true"
+                app:singleSelection="true"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
 
             <TextView
                 android:layout_width="wrap_content"

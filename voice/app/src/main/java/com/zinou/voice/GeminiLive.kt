@@ -171,7 +171,7 @@ class GeminiLive(private val ctx: Context, private val onFinished: (String) -> U
                 .put("responseModalities", JSONArray().put("AUDIO"))
                 .put("speechConfig", JSONObject().put("voiceConfig", JSONObject()
                     .put("prebuiltVoiceConfig", JSONObject().put("voiceName", Prefs.voice(ctx))))))
-            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", Prompt.system()))))
+            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", Prompt.system(ctx)))))
             .put("tools", toolsArr)
             .put("inputAudioTranscription", JSONObject())
             .put("outputAudioTranscription", JSONObject())

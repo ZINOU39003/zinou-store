@@ -14,9 +14,12 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import java.util.concurrent.Executors
@@ -29,6 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var carStatus: TextView
     private lateinit var phoneHint: TextView
     private val io = Executors.newSingleThreadExecutor()
+    private var qrDialog: AlertDialog? = null
     private val keyServer by lazy { KeyServer(this) { runOnUiThread { keySaved() } } }
 
     private val stateL: (VState, String) -> Unit = { s, msg ->
@@ -67,6 +71,23 @@ class MainActivity : AppCompatActivity() {
             Prefs.setApiKey(this, k); keyInput.setText(""); keySaved()
         }
 
+        findViewById<MaterialButton>(R.id.btnQr).setOnClickListener {
+            keyServer.start()
+            qrDialog = QrDialog.show(this, keyServer.url())
+        }
+
+        // اختيار اللهجة — يُحفظ فوراً ويُطبّق في المحادثة التالية
+        val group = findViewById<ChipGroup>(R.id.dialects)
+        Prefs.DIALECTS.forEachIndexed { i, code ->
+            group.addView(Chip(this).apply {
+                id = 1000 + i
+                text = Prefs.DIALECT_NAMES[i]
+                isCheckable = true
+                isChecked = Prefs.dialect(this@MainActivity) == code
+                setOnClickListener { Prefs.setDialect(this@MainActivity, code); toast("✅ " + Prefs.DIALECT_NAMES[i]) }
+            })
+        }
+
         val swEnabled = findViewById<MaterialSwitch>(R.id.swEnabled).apply { isChecked = Prefs.enabled(this@MainActivity) }
         val swInterrupt = findViewById<MaterialSwitch>(R.id.swInterrupt).apply { isChecked = Prefs.interrupt(this@MainActivity) }
         val spVoice = findViewById<Spinner>(R.id.spVoice)
@@ -92,14 +113,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
         findViewById<MaterialButton>(R.id.btnTalk).setOnClickListener {
-            if (!hasMic()) { askPerms(); return@setOnClickListener }
+            if (!hasMic()) { askPerms(true); return@setOnClickListener }
             VoiceService.start(this, VoiceService.ACTION_TALK)
         }
         modelText.setOnClickListener { chooseModel() }
         findViewById<MaterialButton>(R.id.btnCarTest).setOnClickListener { carTest() }
         findViewById<TextView>(R.id.version).text = "Zinou Voice ${packageManager.getPackageInfo(packageName, 0).versionName} — صنع ZINOU"
 
-        askPerms()
+        if (!Prefs.permsAsked(this)) { askPerms(); Prefs.setPermsAsked(this) }
         refreshCar()
         refreshModel()
     }
@@ -108,7 +129,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         Bus.listen(stateL); Bus.listenTranscript(transcriptL)
         keyServer.start()
-        phoneHint.text = keyServer.ip()?.let { "📱 أو من هاتفك (نفس الـ Wi-Fi): http://$it:${KeyServer.PORT}" } ?: ""
+        phoneHint.text = keyServer.url()?.let { "أو افتح من هاتفك (نفس الـ Wi-Fi): $it" } ?: ""
         if (hasMic()) VoiceService.start(this)
     }
 
@@ -120,8 +141,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun hasMic() = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    private fun askPerms() {
-        val need = (listOf(Manifest.permission.RECORD_AUDIO) + carPerms).filter {
+    private fun askPerms(micOnly: Boolean = false) {
+        val need = (listOf(Manifest.permission.RECORD_AUDIO) + if (micOnly) emptyList() else carPerms).filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
         if (need.isNotEmpty()) requestPermissions(need.toTypedArray(), 1)
@@ -134,6 +155,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun keySaved() {
+        qrDialog?.dismiss(); qrDialog = null
         toast("✅ تم حفظ المفتاح")
         findViewById<EditText>(R.id.keyInput).hint = "✅ المفتاح محفوظ"
         refreshModel()

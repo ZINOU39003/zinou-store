@@ -4,10 +4,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 
+/** تشغيل تلقائي عند إقلاع السيارة / تشغيل المحرك / بعد التحديث */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        if (Prefs.enabled(ctx) && Prefs.apiKey(ctx).isNotEmpty()) {
-            try { VoiceService.start(ctx) } catch (e: Exception) { }
-        }
+        try {
+            KeepAliveJob.schedule(ctx)
+            ZinouApp.autoStart(ctx)
+        } catch (e: Exception) { }
     }
 }

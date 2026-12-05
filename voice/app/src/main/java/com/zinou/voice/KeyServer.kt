@@ -13,6 +13,9 @@ import java.net.URLDecoder
 class KeyServer(private val ctx: Context, private val onSaved: () -> Unit) {
 
     companion object { const val PORT = 8765 }
+    /** رمز سري صغير حتى لا يرسل أحد آخر في نفس الشبكة مفتاحاً */
+    val token: String = (100000..999999).random().toString()
+    fun url(): String? = ip()?.let { "http://$it:$PORT/?t=$token" }
     private var server: ServerSocket? = null
 
     fun ip(): String? = try {
@@ -57,15 +60,18 @@ a{color:#2FA8FF}.s{color:#8D96B5;font-size:14px}.ok{color:#3DDC97;font-size:18px
             val html = if (first.startsWith("POST")) {
                 val buf = CharArray(len); var read = 0
                 while (read < len) { val n = r.read(buf, read, len - read); if (n < 0) break; read += n }
-                val key = String(buf, 0, read).split("&").map { it.split("=", limit = 2) }
-                    .firstOrNull { it[0] == "key" }?.getOrNull(1)?.let { URLDecoder.decode(it, "UTF-8") }?.trim().orEmpty()
-                if (key.length > 20) {
+                val form = String(buf, 0, read).split("&").map { it.split("=", limit = 2) }
+                    .associate { it[0] to URLDecoder.decode(it.getOrElse(1) { "" }, "UTF-8").trim() }
+                val key = form["key"].orEmpty()
+                if (form["t"] != token) page("<p>انتهت صلاحية الرابط. امسح رمز QR من جديد على شاشة السيارة.</p>")
+                else if (key.length > 20) {
                     Prefs.setApiKey(ctx, key); onSaved()
                     page("<p class='ok'>✅ تم حفظ المفتاح في السيارة. يمكنك إغلاق هذه الصفحة.</p>")
                 } else page("<p>المفتاح غير صحيح.</p><a href='/'>رجوع</a>")
             } else {
                 page("""<p>الصق مفتاح Gemini هنا وسيُرسل إلى شاشة السيارة.</p>
-<form method="post"><input name="key" placeholder="AIza..." autocomplete="off"><button>حفظ في السيارة</button></form>
+<form method="post"><input type="hidden" name="t" value="${first.substringAfter("t=", "").substringBefore(" ").substringBefore("&")}">
+<input name="key" placeholder="AIza..." autocomplete="off"><button>إرسال إلى السيارة</button></form>
 <p class="s">احصل على مفتاح مجاني من <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></p>""")
             }
             val bytes = html.toByteArray(Charsets.UTF_8)

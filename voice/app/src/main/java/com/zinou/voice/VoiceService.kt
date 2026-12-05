@@ -23,6 +23,7 @@ class VoiceService : Service() {
         const val ACTION_TALK = "com.zinou.voice.TALK"
         const val ACTION_STOP = "com.zinou.voice.STOP"
         const val ACTION_RELOAD = "com.zinou.voice.RELOAD"
+        @Volatile var running = false; private set
         private const val CH = "zinou_voice"
 
         fun start(ctx: Context, action: String? = null) {
@@ -36,11 +37,13 @@ class VoiceService : Service() {
     private var live: GeminiLive? = null
     private var overlay: Overlay? = null
     private var lock: PowerManager.WakeLock? = null
+    private var stoppedByUser = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
+        running = true
         startFg()
         wake = WakeWord(this) { main.post { beginConversation() } }
         lock = (getSystemService(POWER_SERVICE) as PowerManager)
@@ -57,7 +60,7 @@ class VoiceService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_TALK -> main.post { if (live != null) live?.stop() else beginConversation() }
-            ACTION_STOP -> { stopSelf(); return START_NOT_STICKY }
+            ACTION_STOP -> { stoppedByUser = true; stopSelf(); return START_NOT_STICKY }
             ACTION_RELOAD -> main.post {
                 overlay?.hide(); overlay = null
                 if (Prefs.overlay(this)) overlay = Overlay(this).also { it.show() }
@@ -116,7 +119,27 @@ class VoiceService : Service() {
         else startForeground(7, n)
     }
 
+    /** إذا أُغلق التطبيق من قائمة التطبيقات الأخيرة: نعيد تشغيل المساعد بعد ثانيتين */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        scheduleRestart()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    private fun scheduleRestart() {
+        if (!ZinouApp.canRun(this)) return
+        val pi = android.app.PendingIntent.getBroadcast(this, 9,
+            Intent(this, BootReceiver::class.java).setAction("com.zinou.voice.RESTART"),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val am = getSystemService(ALARM_SERVICE) as android.app.AlarmManager
+        try {
+            am.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                android.os.SystemClock.elapsedRealtime() + 2000, pi)
+        } catch (e: Exception) { }
+    }
+
     override fun onDestroy() {
+        running = false
+        if (!stoppedByUser) scheduleRestart()
         live?.stop(); live = null
         wake.release()
         overlay?.hide()

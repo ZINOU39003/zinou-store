@@ -29,6 +29,15 @@ object Prefs {
     fun interrupt(c: Context) = sp(c).getBoolean("interrupt", false)
     fun setInterrupt(c: Context, v: Boolean) = sp(c).edit().putBoolean("interrupt", v).apply()
 
+    /** اللهجة: darija / fusha / souf / auto */
+    val DIALECTS = listOf("darija", "fusha", "souf", "auto")
+    val DIALECT_NAMES = listOf("الدارجة الجزائرية", "العربية الفصحى", "اللهجة السوفية (الوادي)", "تلقائي (حسب المتكلم)")
+    fun dialect(c: Context) = sp(c).getString("dialect", "darija")!!
+    fun setDialect(c: Context, v: String) = sp(c).edit().putString("dialect", v).apply()
+
+    fun permsAsked(c: Context) = sp(c).getBoolean("perms_asked", false)
+    fun setPermsAsked(c: Context) = sp(c).edit().putBoolean("perms_asked", true).apply()
+
     fun overlay(c: Context) = sp(c).getBoolean("overlay", true)
     fun setOverlay(c: Context, v: Boolean) = sp(c).edit().putBoolean("overlay", v).apply()
 }
