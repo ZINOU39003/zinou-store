@@ -1,83 +1,91 @@
 package com.zinou.voice
 
 import android.content.Context
+import android.util.Log
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.Inet4Address
+import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
 
-/** صفحة ويب صغيرة لإدخال مفتاح Gemini من الهاتف (نفس شبكة Wi-Fi) */
-class KeyServer(private val ctx: Context, private val onSaved: () -> Unit) {
+/**
+ * خادم صغير داخل السيارة لاستقبال مفتاح Gemini من الهاتف (نفس شبكة Wi-Fi).
+ * يعمل طوال حياة التطبيق — لا يتوقف عند الخروج من الشاشة.
+ */
+object KeyServer {
+    const val PORT = 8765
+    @Volatile private var server: ServerSocket? = null
+    private lateinit var app: Context
 
-    companion object { const val PORT = 8765 }
-    /** رمز سري صغير حتى لا يرسل أحد آخر في نفس الشبكة مفتاحاً */
-    val token: String = (100000..999999).random().toString()
-    fun url(): String? = ip()?.let { "http://$it:$PORT/?t=$token" }
-    private var server: ServerSocket? = null
-
-    fun ip(): String? = try {
-        NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
-            .flatMap { it.inetAddresses.toList() }.firstOrNull { it is Inet4Address }?.hostAddress
-    } catch (e: Exception) { null }
-
-    fun start() {
-        if (server != null) return
+    fun start(c: Context) {
+        app = c.applicationContext
+        if (server?.isClosed == false) return
         Thread({
             try {
-                val s = ServerSocket(PORT); server = s
+                val s = ServerSocket().apply { reuseAddress = true; bind(InetSocketAddress(PORT)) }
+                server = s
                 while (!s.isClosed) {
-                    val c = try { s.accept() } catch (e: Exception) { break }
-                    Thread { handle(c) }.start()
+                    val sock = try { s.accept() } catch (e: Exception) { break }
+                    Thread { try { handle(sock) } catch (e: Exception) { Log.w("Zinou", "key http", e) } }.start()
                 }
-            } catch (e: Exception) { }
+            } catch (e: Exception) {
+                Log.e("Zinou", "key server", e); server = null
+            }
         }, "zinou-key").start()
     }
 
-    fun stop() { try { server?.close() } catch (e: Exception) {}; server = null }
+    /** عنوان السيارة في شبكة Wi-Fi (نفضّل wlan) */
+    fun ip(): String? = try {
+        val all = NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
+        val sorted = all.sortedBy { i -> val n = i.name.lowercase(); if (n.startsWith("wlan") || n.startsWith("ap") || n.startsWith("swlan")) 0 else if (n.startsWith("eth")) 1 else 2 }
+        sorted.flatMap { it.inetAddresses.toList() }
+            .firstOrNull { it is Inet4Address && it.isSiteLocalAddress }?.hostAddress
+            ?: sorted.flatMap { it.inetAddresses.toList() }.firstOrNull { it is Inet4Address }?.hostAddress
+    } catch (e: Exception) { null }
 
-    private fun page(body: String) = """<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Zinou Voice</title>
-<style>body{margin:0;background:#0A0D1A;color:#EEF1FA;font-family:sans-serif}.c{max-width:460px;margin:0 auto;padding:28px 20px}
-h1{background:linear-gradient(135deg,#7B3FF2,#1F8FE8);-webkit-background-clip:text;color:transparent;font-size:28px}
-input{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:14px;border:1px solid #7B5CFF;background:#141A2E;color:#fff;margin:10px 0;direction:ltr}
-button{width:100%;padding:14px;font-size:17px;border:0;border-radius:24px;background:linear-gradient(135deg,#7B3FF2,#1F8FE8);color:#fff;font-weight:bold}
-a{color:#2FA8FF}.s{color:#8D96B5;font-size:14px}.ok{color:#3DDC97;font-size:18px}</style></head>
-<body><div class="c"><h1>Zinou Voice</h1>$body</div></body></html>"""
+    fun url(c: Context): String? = ip()?.let { "http://$it:$PORT/?t=${Prefs.pairToken(c)}" }
 
-    private fun handle(c: Socket) {
-        c.use { sock ->
-            val r = BufferedReader(InputStreamReader(sock.getInputStream(), Charsets.UTF_8))
-            val first = r.readLine() ?: return
-            var len = 0
-            while (true) {
-                val l = r.readLine() ?: break
-                if (l.isEmpty()) break
-                if (l.lowercase().startsWith("content-length:")) len = l.substringAfter(":").trim().toIntOrNull() ?: 0
-            }
-            val html = if (first.startsWith("POST")) {
-                val buf = CharArray(len); var read = 0
-                while (read < len) { val n = r.read(buf, read, len - read); if (n < 0) break; read += n }
-                val form = String(buf, 0, read).split("&").map { it.split("=", limit = 2) }
+    private fun handle(sock: Socket) = sock.use {
+        sock.soTimeout = 15000
+        val r = BufferedReader(InputStreamReader(sock.getInputStream(), Charsets.UTF_8))
+        val first = r.readLine() ?: return@use
+        var len = 0
+        while (true) {
+            val l = r.readLine() ?: break
+            if (l.isEmpty()) break
+            if (l.lowercase().startsWith("content-length:")) len = l.substringAfter(":").trim().toIntOrNull() ?: 0
+        }
+        val path = first.split(" ").getOrElse(1) { "/" }
+        val out = sock.getOutputStream()
+        fun send(type: String, body: String, code: String = "200 OK") {
+            val b = body.toByteArray(Charsets.UTF_8)
+            out.write(("HTTP/1.1 $code\r\nContent-Type: $type; charset=utf-8\r\nContent-Length: ${b.size}\r\n" +
+                "Cache-Control: no-store\r\nConnection: close\r\n\r\n").toByteArray())
+            out.write(b); out.flush()
+        }
+        when {
+            first.startsWith("POST") && path.startsWith("/save") -> {
+                val buf = CharArray(len.coerceAtMost(10000)); var read = 0
+                while (read < buf.size) { val n = r.read(buf, read, buf.size - read); if (n < 0) break; read += n }
+                val form = String(buf, 0, read).split("&").filter { it.isNotEmpty() }.map { it.split("=", limit = 2) }
                     .associate { it[0] to URLDecoder.decode(it.getOrElse(1) { "" }, "UTF-8").trim() }
                 val key = form["key"].orEmpty()
-                if (form["t"] != token) page("<p>انتهت صلاحية الرابط. امسح رمز QR من جديد على شاشة السيارة.</p>")
-                else if (key.length > 20) {
-                    Prefs.setApiKey(ctx, key); onSaved()
-                    page("<p class='ok'>✅ تم حفظ المفتاح في السيارة. يمكنك إغلاق هذه الصفحة.</p>")
-                } else page("<p>المفتاح غير صحيح.</p><a href='/'>رجوع</a>")
-            } else {
-                page("""<p>الصق مفتاح Gemini هنا وسيُرسل إلى شاشة السيارة.</p>
-<form method="post"><input type="hidden" name="t" value="${first.substringAfter("t=", "").substringBefore(" ").substringBefore("&")}">
-<input name="key" placeholder="AIza..." autocomplete="off"><button>إرسال إلى السيارة</button></form>
-<p class="s">احصل على مفتاح مجاني من <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></p>""")
+                val res = when {
+                    form["t"] != Prefs.pairToken(app) -> """{"ok":false,"error":"token"}"""
+                    !Regex("^[A-Za-z0-9_\\-]{30,}$").matches(key) -> """{"ok":false,"error":"key"}"""
+                    else -> {
+                        Prefs.setApiKey(app, key)
+                        Bus.keySaved()
+                        """{"ok":true}"""
+                    }
+                }
+                send("application/json", res)
             }
-            val bytes = html.toByteArray(Charsets.UTF_8)
-            val out = sock.getOutputStream()
-            out.write("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n".toByteArray())
-            out.write(bytes); out.flush()
+            path.startsWith("/favicon") -> send("text/plain", "", "404 Not Found")
+            else -> send("text/html", WebPage.html(path.substringAfter("t=", "").takeWhile { it.isDigit() }))
         }
     }
 }

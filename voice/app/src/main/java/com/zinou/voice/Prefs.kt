@@ -35,6 +35,9 @@ object Prefs {
     fun dialect(c: Context) = sp(c).getString("dialect", "darija")!!
     fun setDialect(c: Context, v: String) = sp(c).edit().putString("dialect", v).apply()
 
+    fun pairToken(c: Context): String = sp(c).getString("pair", null) ?: (100000..999999).random().toString()
+        .also { sp(c).edit().putString("pair", it).apply() }
+
     fun permsAsked(c: Context) = sp(c).getBoolean("perms_asked", false)
     fun setPermsAsked(c: Context) = sp(c).edit().putBoolean("perms_asked", true).apply()
 

@@ -22,6 +22,11 @@ object Bus {
         transcriptListeners.toList().forEach { it(user, text) }
     }
 
+    private val keyListeners = mutableSetOf<() -> Unit>()
+    fun keySaved() = main.post { keyListeners.toList().forEach { it() } }
+    fun listenKey(l: () -> Unit) { keyListeners += l }
+    fun unlistenKey(l: () -> Unit) { keyListeners -= l }
+
     fun listen(l: (VState, String) -> Unit) { listeners += l; l(state, message) }
     fun unlisten(l: (VState, String) -> Unit) { listeners -= l }
     fun listenTranscript(l: (Boolean, String) -> Unit) { transcriptListeners += l }

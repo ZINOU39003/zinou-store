@@ -10,6 +10,9 @@ class ZinouApp : Application() {
     override fun onCreate() {
         super.onCreate()
         KeepAliveJob.schedule(this)
+        KeyServer.start(this)
+        // عند وصول مفتاح جديد من الهاتف: نعيد تحميل المساعد
+        Bus.listenKey { autoStart(this); if (VoiceService.running) VoiceService.start(this, VoiceService.ACTION_RELOAD) }
         autoStart(this)
     }
 

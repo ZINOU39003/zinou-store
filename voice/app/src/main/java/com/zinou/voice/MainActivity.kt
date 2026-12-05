@@ -32,8 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var carStatus: TextView
     private lateinit var phoneHint: TextView
     private val io = Executors.newSingleThreadExecutor()
-    private var qrDialog: AlertDialog? = null
-    private val keyServer by lazy { KeyServer(this) { runOnUiThread { keySaved() } } }
+    private val onKey: () -> Unit = { keySaved() }
 
     private val stateL: (VState, String) -> Unit = { s, msg ->
         val icon = when (s) {
@@ -72,8 +71,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<MaterialButton>(R.id.btnQr).setOnClickListener {
-            keyServer.start()
-            qrDialog = QrDialog.show(this, keyServer.url())
+            KeyServer.start(this)
+            QrDialog(this).show(KeyServer.url(this))
         }
 
         // اختيار اللهجة — يُحفظ فوراً ويُطبّق في المحادثة التالية
@@ -128,15 +127,16 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         Bus.listen(stateL); Bus.listenTranscript(transcriptL)
-        keyServer.start()
-        phoneHint.text = keyServer.url()?.let { "أو افتح من هاتفك (نفس الـ Wi-Fi): $it" } ?: ""
+        KeyServer.start(this)
+        Bus.listenKey(onKey)
+        phoneHint.text = KeyServer.url(this)?.let { "أو افتح من هاتفك (نفس الـ Wi-Fi): $it" } ?: ""
         if (hasMic()) VoiceService.start(this)
     }
 
     override fun onPause() {
         super.onPause()
         Bus.unlisten(stateL); Bus.unlistenTranscript(transcriptL)
-        keyServer.stop()
+        Bus.unlistenKey(onKey)
     }
 
     private fun hasMic() = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -155,7 +155,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun keySaved() {
-        qrDialog?.dismiss(); qrDialog = null
         toast("✅ تم حفظ المفتاح")
         findViewById<EditText>(R.id.keyInput).hint = "✅ المفتاح محفوظ"
         refreshModel()
