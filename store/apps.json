@@ -115,6 +115,20 @@
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.zinou.voice-v3/Zinou-Voice.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.zinou.voice.png?v=1",
       "changelog": "Zinou Voice: fix phone key page (server always on), professional QR dialog and web page"
+    },
+    {
+      "packageName": "com.coolray.dash",
+      "name": "Coolray Dash",
+      "name_ar": "Coolray Dash — الكمبيوتر",
+      "name_fr": "Coolray Dash — Ordinateur de bord",
+      "description": "Trip computer for Geely Coolray with widget and theme button (FR/EN/AR).",
+      "description_ar": "كمبيوتر الرحلة لسيارة Geely Coolray مع ويدجت وزر تغيير المظهر (عربي/فرنسي/إنجليزي).",
+      "description_fr": "Ordinateur de bord pour Geely Coolray avec widget et bouton thème (FR/EN/AR).",
+      "versionCode": 48,
+      "versionName": "1.47-widget-theme-button",
+      "size": "1.8 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash-v48/Coolray-Dash.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.dash.png?v=48"
     }
   ]
 }
