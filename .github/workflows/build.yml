@@ -3,7 +3,7 @@ name: Build Zinou Store
 on:
   push:
     branches: [main]
-    paths-ignore: ['store/**', '*.md']
+    paths-ignore: ['store/**', '*.md', 'voice/**', 'docs/**', 'tools/**', '.github/workflows/build-voice.yml', '.github/workflows/publish-apps.yml']
   workflow_dispatch:
 
 permissions:

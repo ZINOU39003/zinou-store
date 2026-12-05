@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- الميكروفون -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,32a8,8 0,0 1,8 8v14a8,8 0,0 1,-16 0v-14a8,8 0,0 1,8 -8z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M41,53a13,13 0,0 0,26 0 M54,66v8 M47,75h14" />
+    <!-- موجات الصوت -->
+    <path android:strokeColor="#B9F0FF" android:strokeWidth="3" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M33,46v12 M27,49v6 M75,46v12 M81,49v6" />
+    <!-- حرف Z صغير -->
+    <path android:strokeColor="#7B3FF2" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M50.5,40h7l-7,9h7" />
+</vector>
