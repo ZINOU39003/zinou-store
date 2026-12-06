@@ -21,7 +21,7 @@ jobs:
       - name: Check upload
         id: chk
         run: |
-          if [ -f incoming/meta.json ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -f incoming/meta.json ] || [ -f incoming/batch.json ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Prepare
         if: steps.chk.outputs.ok == '1'
@@ -35,7 +35,9 @@ jobs:
         if: steps.chk.outputs.ok == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/process_upload.py /tmp/main
+        run: |
+          if [ -f incoming/batch.json ]; then python3 tools/batch_publish.py /tmp/main
+          else python3 tools/process_upload.py /tmp/main; fi
 
       - name: Update store list
         if: steps.chk.outputs.ok == '1'
@@ -51,7 +53,7 @@ jobs:
             git push origin HEAD:main && break
             git fetch --depth 20 origin main && git rebase origin/main
           done
-          if [ -f /tmp/old_tag ]; then gh release delete "$(cat /tmp/old_tag)" -y --cleanup-tag || true; fi
+          if [ ! -f incoming/batch.json ] && [ -f /tmp/old_tag ]; then gh release delete "$(cat /tmp/old_tag)" -y --cleanup-tag || true; fi
 
       - name: Delete upload branch
         if: always() && steps.chk.outputs.ok == '1'

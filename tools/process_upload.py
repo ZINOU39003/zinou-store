@@ -5,7 +5,7 @@ from pyaxmlparser import APK
 
 OWNER_REPO = os.environ["GITHUB_REPOSITORY"]
 MAIN_DIR = sys.argv[1]            # نسخة من الفرع main
-INC = "incoming"
+INC = os.environ.get("INC", "incoming").rstrip("/")
 RAW = f"https://raw.githubusercontent.com/{OWNER_REPO}/main"
 DL = f"https://github.com/{OWNER_REPO}/releases/download/"
 
