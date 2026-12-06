@@ -191,6 +191,18 @@
       "size": "29.3 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.livedrama.app-v2147483647/Drama-Live.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.livedrama.app.png?v=2147483647"
+    },
+    {
+      "packageName": "com.waze",
+      "name": "Waze",
+      "description": "GPS navigation with live traffic.",
+      "description_ar": "ملاحة GPS مع حالة الطريق مباشرة.",
+      "description_fr": "Navigation GPS avec trafic en temps réel.",
+      "versionCode": 1030489,
+      "versionName": "4.107.1.0",
+      "size": "98.0 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.waze-v1030489/Waze.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.waze.png?v=1030489"
     }
   ]
 }
