@@ -214,7 +214,7 @@
       "versionName": "1.0",
       "size": "0.0 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.holcal-v1/Calendrier-des-jours-f-ri-s.apk",
-      "icon": ""
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.holcal.png?v=1"
     },
     {
       "packageName": "com.coolray.mapoverlay",
@@ -226,7 +226,7 @@
       "versionName": "1.4R-modern-icon-cache-test",
       "size": "0.0 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.mapoverlay-v17/Coolray-Mini-Carte.apk",
-      "icon": ""
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.mapoverlay.png?v=17"
     },
     {
       "packageName": "com.coolray.morphius.hu",
