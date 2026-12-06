@@ -599,6 +599,17 @@
       "size": "585.1 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/org.mozilla.firefox-v2016152287/Firefox.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/org.mozilla.firefox.png?v=2016152287"
+    },
+    {
+      "packageName": "ver3.ycntivi.off",
+      "name": "Yacine TV",
+      "name_ar": "YacineTV",
+      "description_ar": "YacineTV",
+      "versionCode": 12,
+      "versionName": "3.4",
+      "size": "10.6 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/ver3.ycntivi.off-v12/Yacine-TV.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/ver3.ycntivi.off.png?v=12"
     }
   ]
 }
