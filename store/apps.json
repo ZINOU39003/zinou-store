@@ -141,6 +141,20 @@
       "size": "19.5 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.ilv.vradio-v90209004/VRadio.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.ilv.vradio.png?v=90209004"
+    },
+    {
+      "packageName": "com.goodev.volume.booster",
+      "name": "Volume Booster",
+      "name_ar": "مكبّر الصوت",
+      "name_fr": "Amplificateur de volume",
+      "description": "Boost the sound volume beyond the default level.",
+      "description_ar": "رفع مستوى الصوت أكثر من الحد العادي.",
+      "description_fr": "Augmente le volume au-delà du niveau normal.",
+      "versionCode": 66,
+      "versionName": "6.8.1",
+      "size": "3.4 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.goodev.volume.booster-v66/Volume-Booster.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.goodev.volume.booster.png?v=66"
     }
   ]
 }
