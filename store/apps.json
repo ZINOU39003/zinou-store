@@ -129,6 +129,18 @@
       "size": "1.8 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash-v48/Coolray-Dash.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.dash.png?v=48"
+    },
+    {
+      "packageName": "com.ilv.vradio",
+      "name": "VRadio",
+      "description": "Online radio with Algerian stations.",
+      "description_ar": "راديو عبر الإنترنت مع الإذاعات الجزائرية.",
+      "description_fr": "Radio en ligne avec les radios algériennes.",
+      "versionCode": 90209004,
+      "versionName": "2.9.4",
+      "size": "19.5 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.ilv.vradio-v90209004/VRadio.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.ilv.vradio.png?v=90209004"
     }
   ]
 }
