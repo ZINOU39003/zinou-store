@@ -155,6 +155,18 @@
       "size": "3.4 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.goodev.volume.booster-v66/Volume-Booster.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.goodev.volume.booster.png?v=66"
+    },
+    {
+      "packageName": "com.dmkcv.sunray",
+      "name": "Sunray Toolkit",
+      "description": "Sunray toolkit for the car head unit.",
+      "description_ar": "أدوات Sunray لشاشة السيارة.",
+      "description_fr": "Boîte à outils Sunray pour l'autoradio.",
+      "versionCode": 122,
+      "versionName": "1.4.2",
+      "size": "7.7 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.dmkcv.sunray-v122/Sunray-Toolkit.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.dmkcv.sunray.png?v=122"
     }
   ]
 }
