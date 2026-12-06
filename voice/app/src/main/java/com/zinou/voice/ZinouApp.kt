@@ -17,7 +17,7 @@ class ZinouApp : Application() {
     }
 
     companion object {
-        fun canRun(c: Context) = Prefs.enabled(c) && Prefs.apiKey(c).isNotEmpty() &&
+        fun canRun(c: Context) = Prefs.enabled(c) && Prefs.apiKey(c).isNotEmpty() && Activation.isActivated(c) &&
             c.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
         fun autoStart(c: Context) {

@@ -27,6 +27,11 @@ class VoiceService : Service() {
         private const val CH = "zinou_voice"
 
         fun start(ctx: Context, action: String? = null) {
+            // لا يعمل المساعد قبل تفعيل السيارة
+            if (!Activation.isActivated(ctx)) {
+                if (action == ACTION_TALK) ctx.startActivity(Intent(ctx, ActivateActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            }
             val i = Intent(ctx, VoiceService::class.java).setAction(action)
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
         }

@@ -49,7 +49,11 @@ jobs:
       - name: Build APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: gradle -p voice assembleRelease --no-daemon --stacktrace
+          # مفتاح تفعيل السيارات — سرّ GitHub فقط، لا يوجد في المستودع
+          ACTIVATION_KEY: ${{ secrets.ACTIVATION_KEY }}
+        run: |
+          if [ -z "$ACTIVATION_KEY" ]; then echo "::error::ACTIVATION_KEY secret is missing"; exit 1; fi
+          gradle -p voice assembleRelease --no-daemon --stacktrace
 
       - name: Publish to Zinou Store
         env:
