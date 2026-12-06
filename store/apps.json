@@ -167,6 +167,18 @@
       "size": "7.7 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.dmkcv.sunray-v122/Sunray-Toolkit.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.dmkcv.sunray.png?v=122"
+    },
+    {
+      "packageName": "com.shihab.diplay",
+      "name": "DiPlay",
+      "description": "DiPlay app for the car head unit.",
+      "description_ar": "تطبيق DiPlay لشاشة السيارة.",
+      "description_fr": "Application DiPlay pour l'autoradio.",
+      "versionCode": 99,
+      "versionName": "0.2.79",
+      "size": "17.1 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.shihab.diplay-v99/DiPlay.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.shihab.diplay.png?v=99"
     }
   ]
 }
