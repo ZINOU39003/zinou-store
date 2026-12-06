@@ -109,12 +109,12 @@
       "description": "Voice assistant for Geely Coolray: say «Zinou» to control windows, A/C, seats, apps and ask anything — in darija, Arabic, French or English.",
       "description_ar": "مساعد صوتي لسيارة Geely Coolray: قل «Zinou» وتحكم في النوافذ والمكيف والمقاعد والتطبيقات واسأل أي سؤال بالدارجة والعربية والفرنسية والإنجليزية.",
       "description_fr": "Assistant vocal pour Geely Coolray : dites « Zinou » pour piloter vitres, clim, sièges, applications et poser vos questions — en darija, arabe, français ou anglais.",
-      "versionCode": 3,
-      "versionName": "1.0.3",
-      "size": "93.0 MB",
-      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.zinou.voice-v3/Zinou-Voice.apk",
+      "versionCode": 4,
+      "versionName": "1.0.4",
+      "size": "93.1 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.zinou.voice-v4/Zinou-Voice.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.zinou.voice.png?v=1",
-      "changelog": "Zinou Voice: fix phone key page (server always on), professional QR dialog and web page"
+      "changelog": "Zinou Voice: per-car activation (10-digit code bound to VIN)"
     },
     {
       "packageName": "com.coolray.dash",
