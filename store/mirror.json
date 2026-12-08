@@ -1,0 +1,12 @@
+{
+  "catalog": "https://raw.githubusercontent.com/benaoufs2025-png/Store-cool/main/catalog-v2.json",
+  "exclude": [
+    "fr.coolray.coolstore",
+    "fr.coolray.voice",
+    "ver3.ycntivi.off",
+    "ver3.ycntivi.gold",
+    "com.mbm_soft.irontvmax",
+    "com.shadeed.neo4kpro",
+    "org.drive_hunter"
+  ]
+}

@@ -1,0 +1,46 @@
+name: Sync from CoolStore
+
+# كل 3 ساعات: ينسخ التطبيقات الجديدة والتحديثات من متجر CoolStore إلى Zinou Store
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-publish
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check for new apps / updates
+        id: chk
+        run: python3 tools/mirror.py
+
+      - name: Publish
+        if: steps.chk.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get install -y -qq librsvg2-bin >/dev/null
+          pip install --quiet pyaxmlparser androguard pillow
+          python3 tools/batch_publish.py .
+          python3 tools/mirror_done.py
+
+      - name: Save
+        if: steps.chk.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store
+          git commit -m "Sync from CoolStore: $(cat /tmp/summary)" || exit 0
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            git pull --rebase origin main
+          done
