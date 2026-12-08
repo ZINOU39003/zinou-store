@@ -117,6 +117,23 @@
       "changelog": "Zinou Voice: per-car activation (10-digit code bound to VIN)"
     },
     {
+      "packageName": "com.coolray.dash3d",
+      "name": "ZinOu Car",
+      "name_ar": "ZinOu Car — واجهة السيارة",
+      "name_fr": "ZinOu Car",
+      "description": "ZinOu home screen for Geely Coolray: 3D car, live gauges, climate, windows, sunroof, cards and the Geely voice assistant. Needs the car's platform key and per-car activation.",
+      "description_ar": "واجهة ZinOu لشاشة Geely Coolray: سيارة ثلاثية الأبعاد، عدادات مباشرة، المكيّف، النوافذ والسقف، بطاقات، والمساعد الصوتي «جيلي». تحتاج تفعيلاً خاصاً بكل سيارة.",
+      "description_fr": "Écran d'accueil ZinOu pour Geely Coolray : voiture 3D, compteurs en direct, climatisation, vitres, toit, cartes et l'assistant vocal « Geely ». Activation par voiture requise.",
+      "versionCode": 53,
+      "versionName": "53",
+      "size": "261 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash3d-v53/ZinOu-Car.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.dash3d.png?v=1",
+      "changelog": "v53: steering-wheel voice button opens the Geely assistant; A/C power and fan off fixed; seat heating card; sunroof shade; media and recent apps cards; real RPM; car settings and 360 camera buttons; text fix.",
+      "changelog_ar": "v53: زر الصوت في المقود يشغّل المساعد «جيلي»، إصلاح تشغيل وإيقاف المكيّف والمروحة، بطاقة تدفئة المقاعد، ستارة السقف، بطاقتا الوسائط وآخر التطبيقات، عداد دورات حقيقي، زر إعدادات السيارة وكاميرا 360، إصلاح الكتابة.",
+      "changelog_fr": "v53 : le bouton vocal du volant ouvre l'assistant « Geely » ; correction marche/arrêt clim et ventilation ; carte chauffage des sièges ; rideau du toit ; cartes médias et applications récentes ; vrai compte-tours ; boutons réglages voiture et caméra 360 ; texte corrigé."
+    },
+    {
       "packageName": "com.coolray.dash",
       "name": "Coolray Dash",
       "name_ar": "Coolray Dash — الكمبيوتر",
