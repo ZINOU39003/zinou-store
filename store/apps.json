@@ -124,14 +124,14 @@
       "description": "ZinOu home screen for Geely Coolray: 3D car, live gauges, climate, windows, sunroof, cards and the Geely voice assistant. Needs the car's platform key and per-car activation.",
       "description_ar": "واجهة ZinOu لشاشة Geely Coolray: سيارة ثلاثية الأبعاد، عدادات مباشرة، المكيّف، النوافذ والسقف، بطاقات، والمساعد الصوتي «جيلي». تحتاج تفعيلاً خاصاً بكل سيارة.",
       "description_fr": "Écran d'accueil ZinOu pour Geely Coolray : voiture 3D, compteurs en direct, climatisation, vitres, toit, cartes et l'assistant vocal « Geely ». Activation par voiture requise.",
-      "versionCode": 53,
-      "versionName": "53",
+      "versionCode": 57,
+      "versionName": "57",
       "size": "261 MB",
-      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash3d-v53/ZinOu-Car.apk",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash3d-v57/ZinOu-Car.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.dash3d.png?v=1",
-      "changelog": "v53: steering-wheel voice button opens the Geely assistant; A/C power and fan off fixed; seat heating card; sunroof shade; media and recent apps cards; real RPM; car settings and 360 camera buttons; text fix.",
-      "changelog_ar": "v53: زر الصوت في المقود يشغّل المساعد «جيلي»، إصلاح تشغيل وإيقاف المكيّف والمروحة، بطاقة تدفئة المقاعد، ستارة السقف، بطاقتا الوسائط وآخر التطبيقات، عداد دورات حقيقي، زر إعدادات السيارة وكاميرا 360، إصلاح الكتابة.",
-      "changelog_fr": "v53 : le bouton vocal du volant ouvre l'assistant « Geely » ; correction marche/arrêt clim et ventilation ; carte chauffage des sièges ; rideau du toit ; cartes médias et applications récentes ; vrai compte-tours ; boutons réglages voiture et caméra 360 ; texte corrigé."
+      "changelog": "v57: fixes the app closing by itself (the car closes apps above 1 GB: old 3D preload removed, voice memory leak fixed); lighter and faster; steering-wheel voice button: one press = on/off, closes only voice assistants; seat heating levels read from the car; the assistant no longer wakes by itself; red stop button while it talks.",
+      "changelog_ar": "v57: إصلاح خروج التطبيق وحده (السيارة تغلق التطبيقات التي تتجاوز 1 جيغا: أُزيل التحميل القديم للمجسم وأُصلح تسرّب ذاكرة المساعد)، التطبيق أخف وأسرع، زر الصوت في المقود: ضغطة واحدة تشغيل أو إيقاف ويغلق المساعدات الصوتية فقط، مستويات تدفئة المقاعد من إعدادات السيارة، المساعد لا يستيقظ وحده، زر أحمر لإيقاف المساعد.",
+      "changelog_fr": "v57 : l'application ne se ferme plus toute seule (la voiture ferme les applis au-delà de 1 Go : ancien préchargement 3D retiré, fuite mémoire de l'assistant corrigée) ; plus légère et plus rapide ; bouton vocal du volant : un appui = marche/arrêt, ferme seulement les assistants vocaux ; niveaux du chauffage des sièges lus dans la voiture ; l'assistant ne se réveille plus tout seul ; bouton rouge pour l'arrêter."
     },
     {
       "packageName": "com.coolray.dash",
