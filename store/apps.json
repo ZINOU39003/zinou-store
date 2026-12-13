@@ -627,6 +627,26 @@
       "size": "10.6 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/ver3.ycntivi.off-v12/Yacine-TV.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/ver3.ycntivi.off.png?v=12"
+    },
+    {
+      "packageName": "com.Chouaib.CoolrayHub",
+      "name": "Coolray Hub",
+      "description_fr": "Coolray Hub, édition v6.8.",
+      "versionCode": 68,
+      "versionName": "1.68",
+      "size": "31.4 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.Chouaib.CoolrayHub-v68/Coolray-Hub.apk",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.Chouaib.CoolrayHub.png?v=68"
+    },
+    {
+      "packageName": "app.morphe.android.youtube",
+      "name": "YouTube Morphe",
+      "description_fr": "Édition Morphe de YouTube.",
+      "versionCode": 1561063732,
+      "versionName": "21.13.164",
+      "size": "186.2 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/app.morphe.android.youtube-v1561063732/YouTube-Morphe.apk",
+      "icon": ""
     }
   ]
 }
