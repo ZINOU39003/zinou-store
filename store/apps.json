@@ -124,14 +124,14 @@
       "description": "ZinOu home screen for Geely Coolray: 3D car, live gauges, climate, windows, sunroof, cards and the Geely voice assistant. Needs the car's platform key and per-car activation.",
       "description_ar": "واجهة ZinOu لشاشة Geely Coolray: سيارة ثلاثية الأبعاد، عدادات مباشرة، المكيّف، النوافذ والسقف، بطاقات، والمساعد الصوتي «جيلي». تحتاج تفعيلاً خاصاً بكل سيارة.",
       "description_fr": "Écran d'accueil ZinOu pour Geely Coolray : voiture 3D, compteurs en direct, climatisation, vitres, toit, cartes et l'assistant vocal « Geely ». Activation par voiture requise.",
-      "versionCode": 57,
-      "versionName": "57",
-      "size": "261 MB",
-      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash3d-v57/ZinOu-Car.apk",
+      "versionCode": 64,
+      "versionName": "64",
+      "size": "77 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/com.coolray.dash3d-v64/ZinOu-Car.apk",
       "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.coolray.dash3d.png?v=1",
-      "changelog": "v57: fixes the app closing by itself (the car closes apps above 1 GB: old 3D preload removed, voice memory leak fixed); lighter and faster; steering-wheel voice button: one press = on/off, closes only voice assistants; seat heating levels read from the car; the assistant no longer wakes by itself; red stop button while it talks.",
-      "changelog_ar": "v57: إصلاح خروج التطبيق وحده (السيارة تغلق التطبيقات التي تتجاوز 1 جيغا: أُزيل التحميل القديم للمجسم وأُصلح تسرّب ذاكرة المساعد)، التطبيق أخف وأسرع، زر الصوت في المقود: ضغطة واحدة تشغيل أو إيقاف ويغلق المساعدات الصوتية فقط، مستويات تدفئة المقاعد من إعدادات السيارة، المساعد لا يستيقظ وحده، زر أحمر لإيقاف المساعد.",
-      "changelog_fr": "v57 : l'application ne se ferme plus toute seule (la voiture ferme les applis au-delà de 1 Go : ancien préchargement 3D retiré, fuite mémoire de l'assistant corrigée) ; plus légère et plus rapide ; bouton vocal du volant : un appui = marche/arrêt, ferme seulement les assistants vocaux ; niveaux du chauffage des sièges lus dans la voiture ; l'assistant ne se réveille plus tout seul ; bouton rouge pour l'arrêter."
+      "changelog": "v64 light: much lighter and faster screen (the 3D car is drawn only when something changes, almost no work in the background); installs over every older version and removes old leftovers that slowed the screen. Animal and video wallpapers and the hands-free wake word are removed; the steering-wheel voice button and the on-screen mic still work.",
+      "changelog_ar": "v64 الخفيفة: الشاشة أخف وأسرع بكثير (السيارة ثلاثية الأبعاد تُرسم فقط عند تغيّر شيء، ولا عمل تقريبًا في الخلفية)؛ تُثبَّت فوق كل النسخ القديمة وتزيل البقايا القديمة التي كانت تثقل الشاشة. أُزيلت خلفيات الحيوانات والفيديو والنداء الصوتي بدون زر؛ زر الصوت في المقود والميكروفون على الشاشة يعملان.",
+      "changelog_fr": "v64 légère : écran beaucoup plus léger et rapide (la voiture 3D n'est redessinée que si quelque chose change, presque aucun travail en arrière-plan) ; s'installe sur toutes les anciennes versions et retire les restes qui ralentissaient l'écran. Fonds d'écran animaux et vidéo et réveil vocal mains libres retirés ; le bouton vocal du volant et le micro à l'écran fonctionnent."
     },
     {
       "packageName": "com.coolray.dash",
