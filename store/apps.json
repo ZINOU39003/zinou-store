@@ -647,6 +647,23 @@
       "size": "186.2 MB",
       "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/app.morphe.android.youtube-v1561063732/YouTube-Morphe.apk",
       "icon": ""
+    },
+    {
+      "packageName": "com.zinou.linkcar",
+      "name": "ZinOu Link (Oushang X5 Plus)",
+      "name_ar": "ZinOu Link (Oushang X5 Plus)",
+      "name_fr": "ZinOu Link (Oushang X5 Plus)",
+      "description": "For the Changan Oushang X5 Plus car screen only. Do not install it on other cars.",
+      "description_ar": "لشاشة سيارة Changan Oushang X5 Plus فقط. لا تثبّته على سيارات أخرى.",
+      "description_fr": "Uniquement pour l'écran de la Changan Oushang X5 Plus. Ne pas installer sur d'autres voitures.",
+      "icon": "https://raw.githubusercontent.com/ZINOU39003/zinou-store/main/store/icons/com.zinou.linkcar.png?v=4",
+      "versionCode": 4,
+      "versionName": "2.2",
+      "size": "0.1 MB",
+      "apkUrl": "https://github.com/ZINOU39003/zinou-store/releases/download/oushang/linkcar-4.apk",
+      "changelog": "Apps, screens, position and updates from the phone",
+      "changelog_ar": "التحكم في التطبيقات والشاشات، وموقع السيارة، والتحديث من الهاتف",
+      "changelog_fr": "Applications, écrans, position et mises à jour depuis le téléphone"
     }
   ]
 }
